@@ -1,0 +1,1 @@
+function d(e){return`hidden:${e}`}function i(e){let n=/^hidden:(\d+)$/.exec(e);return n?Number(n[1]):null}export{i as n,d as t};

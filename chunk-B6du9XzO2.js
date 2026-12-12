@@ -1,0 +1,1 @@
+import{$n as oe,fr as ri}from"./chunk-GcmSWzES.js";var u=(()=>{class e{constructor(){this.request=ri(null),this.listShown=ri(!1),this.guide=ri(``)}show(t){this.request.set(t)}clear(t){this.request()?.owner===t&&this.request.set(null)}static{this.ɵfac=function(r){return new(r||e)}}static{this.ɵprov=oe({token:e,factory:e.ɵfac,providedIn:`root`})}}return e})();export{u as t};

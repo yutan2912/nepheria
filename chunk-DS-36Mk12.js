@@ -1,0 +1,1 @@
+var t=null;var r=0;var s=0;var n=24;function o(e){t=e?{x:e.x,y:e.y}:null,r=0}function u(){if(!t)return null;let e=r++;return{x:t.x+e*n,y:t.y+e*n}}function x(){return t?{x:t.x,y:t.y}:null}function l(){let e=s++;return{x:25+e*2*n,y:25+e*2*n}}export{x as i,o as n,u as r,l as t};

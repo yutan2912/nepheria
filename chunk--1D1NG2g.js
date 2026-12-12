@@ -1,0 +1,1 @@
+import{f as ft,g as m,p as g,x as z}from"./chunk-eurbtObg.js";function u(n){return e=>{z(n)(e)}}function S(n){return(e,c)=>{e instanceof m?ft(n)(e,c):g(n)(e,c)}}export{u as n,S as t};

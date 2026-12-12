@@ -1,0 +1,1 @@
+import{fr as ri}from"./chunk-GcmSWzES.js";var o=ri(!1);var n={combat:`KPは不在です。戦闘の判定はKPが来てから進みます。KPが戻るまでお待ちください。`,deploy:`KPは不在です。キャラクターを出す・ライブラリへ反映する操作は、KPが来てから処理されます。`,secret:`KPは不在です。秘話・非公開のタブはKPが来るまで使えません。公開のチャットは使えます。`,edit:`KPは不在です。この操作(駒の出し入れ・シートの編集など)はKPが来てから行えます。駒の移動とチャットは使えます。`};function P(t){return o()?{short:`KP不在`,full:n[t]}:null}export{n,o as r,P as t};

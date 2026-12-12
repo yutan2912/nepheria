@@ -1,0 +1,1 @@
+var a=[{id:`yoru-gasa-v2`,label:`夜傘 最終戦闘`,roomName:`最終戦闘の部屋`,testId:`yogasa`}];export{a as t};
