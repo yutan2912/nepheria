@@ -1,0 +1,1 @@
+import{r as k}from"./chunk-BUOAngg92.js";import{m}from"./chunk-p7P5AjFy.js";import{a as G}from"./chunk-B5UrW4mu.js";import{n as B}from"./chunk-Cs4Ef69Z2.js";function l(e,n){return G({role:B(),isOwner:e.isMine&&e.hasOwner,workbench:k(e),inCombat:n,playerSheetEditLocked:m.instance.playerSheetEditLocked})}export{l as t};

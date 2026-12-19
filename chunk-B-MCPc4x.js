@@ -1,0 +1,1 @@
+import{t as B}from"./chunk-BUGw5W2s.js";var s=B.instance;export{s as t};

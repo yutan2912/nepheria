@@ -1,0 +1,1 @@
+function n(){try{return typeof location<`u`&&new URLSearchParams(location.search).get(`nepheria-debug`)===`1`}catch(e){return!1}}export{n as t};

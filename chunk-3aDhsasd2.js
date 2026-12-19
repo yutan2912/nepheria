@@ -1,0 +1,1 @@
+var t=`nepheria.scenarioRoom.`;function r(o){try{localStorage.setItem(t+o,`1`)}catch(e){}}function a(o){try{return localStorage.getItem(t+o)===`1`}catch(e){return!1}}function c(o){try{localStorage.removeItem(t+o)}catch(e){}}export{c as n,r,a as t};

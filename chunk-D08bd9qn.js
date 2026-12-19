@@ -1,0 +1,1 @@
+import{c as L}from"./chunk-SkGxJy5J.js";import{r as d}from"./chunk-CFyMMiWW.js";function i(t,a){return L(this,null,function*(){let e;try{e=(yield d(()=>import(`./image-picker.component-cj86WmNi.js`),`画像を選ぶ窓`)).NepheriaImagePickerComponent}catch(r){return console.warn(`[image-picker]`,r),null}return t.open(e,a)})}export{i as t};

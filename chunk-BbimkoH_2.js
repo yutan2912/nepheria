@@ -1,0 +1,1 @@
+var e=`agile`;var r=`~ghost`;var _=[.2,.45,.7];var c=.32;function n(t){if(typeof t!=`string`)return!1;let o=t.normalize(`NFKC`).trim().toLowerCase();return o===e||o===`俊敏`}function p(t){return 1-Math.pow(1-Math.min(1,Math.max(0,t)),4)}function A(t){return n(t)?e:``}export{p as a,n as i,_ as n,r as o,c as r,A as t};

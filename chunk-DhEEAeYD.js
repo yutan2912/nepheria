@@ -1,0 +1,1 @@
+import{It as _,_t as T}from"./chunk-BnRpLRbg.js";import{r as Ie}from"./chunk-DXC-cOM9.js";var a=new _(`TRANSLATE_FN`,{providedIn:`root`,factory:()=>{let n=T(Ie);return(e,c)=>n.translate(e,c)}});export{a as t};

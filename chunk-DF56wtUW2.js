@@ -1,0 +1,1 @@
+import{h as l}from"./chunk-D6mxeF6P.js";import{i as A,tt as c}from"./chunk-5QpC0ZKQ.js";function a(t){let n=l.instance.getObjects(A).filter(e=>!(e.parent instanceof c));return[...t?t.lightSources:[],...n].filter(e=>e.isVisibleOnTable)}export{a as t};

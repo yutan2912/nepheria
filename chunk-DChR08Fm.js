@@ -1,0 +1,1 @@
+import{Zn as oe,fr as ri}from"./chunk-BnRpLRbg.js";var c=(()=>{class t{constructor(){this.shown=ri(!1)}static{this.ɵfac=function(r){return new(r||t)}}static{this.ɵprov=oe({token:t,factory:t.ɵfac,providedIn:`root`})}}return t})();export{c as t};
