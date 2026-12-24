@@ -1,0 +1,1 @@
+var n=new Set([`ICON`,`POS`]);function t(e){return n.has(e.name)}export{t as n,n as t};

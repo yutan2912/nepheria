@@ -1,0 +1,1 @@
+function i(n,r){if(n)return n.children.find(e=>e.name===r&&!f(e))??n.getElementsByName(r).find(e=>!f(e))}function f(n){return n.children.length===0}export{i as t};

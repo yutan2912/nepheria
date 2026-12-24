@@ -1,0 +1,1 @@
+function u(e,c){let t=e.slice(0,c);return/[\uD800-\uDBFF]$/.test(t)&&e.length>c?t.slice(0,-1):t}export{u as t};

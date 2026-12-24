@@ -1,0 +1,1 @@
+var n=`__data.json`;function t(o){return o.includes(n)}export{t as n,n as t};

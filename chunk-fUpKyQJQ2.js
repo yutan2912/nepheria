@@ -1,0 +1,1 @@
+import{t as B}from"./chunk-BgyuC2Or.js";import{f as l}from"./chunk-CVxIgf3X.js";import{m}from"./chunk-DnnCbmJw.js";function i(){return l.instance.getObjects(m).find(m=>m.roomName.trim()!==``)?.roomName.trim()||B.peerContext?.roomName||``}function a(t){return(i()||t).replace(/[\\/:*?"<>|]/g,`_`)}export{i as n,a as t};

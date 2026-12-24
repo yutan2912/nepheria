@@ -1,0 +1,1 @@
+import{fr as ri}from"./chunk-BnRpLRbg.js";import{t as E}from"./chunk-CWiB74FH.js";var r=ri([]);var l={defs:r.asReadonly(),loadFromEngine(e){let{defs:n,problems:t}=E(typeof e==`object`&&e!==null?e.rewardGrants:void 0);return r.set(n),t},clear(){r.set([])}};export{l as t};

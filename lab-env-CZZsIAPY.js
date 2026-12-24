@@ -1,0 +1,1 @@
+import"./chunk-BnRpLRbg.js";import"./chunk-CFyMMiWW.js";import"./chunk-CzwNSc9W.js";import{c as X}from"./chunk-p2p5pYTf.js";import{b as le}from"./chunk-Cj3Zt6AC.js";function n(){let r=X.spells(),o=X.items();return{spell:e=>r[e]?le(r[e]):void 0,item:e=>o[e]}}export{n as dataLabEnv};

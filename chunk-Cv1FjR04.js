@@ -1,0 +1,1 @@
+import{fr as ri}from"./chunk-BnRpLRbg.js";var o=300;function s(t){let n=ri(!1),e=null;return t.onDestroy(()=>clearTimeout(e??void 0)),{isHidden:n.asReadonly(),touch(){clearTimeout(e??void 0),e=setTimeout(()=>{e=null,n.set(!1)},o),n.set(!0)}}}export{s as t};

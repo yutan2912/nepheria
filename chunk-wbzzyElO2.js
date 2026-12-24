@@ -1,0 +1,1 @@
+var o=`meta.json`;var n=`room.zip`;var t=`scenario.json`;var s=`scenario-pack.json`;var r=`origin.json`;var c=`KP用です。PL に渡さないでください(この部屋の辞書が入っています)。`;export{s as a,r as i,n,t as o,o as r,c as t};

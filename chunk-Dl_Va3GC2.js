@@ -1,0 +1,1 @@
+var E=`Cthulhu`;export{E as t};

@@ -1,0 +1,1 @@
+import{_ as q,g as pe,h as p,l as b}from"./chunk-CVxIgf3X.js";function u(n){return e=>{q(n)(e)}}function S(n){return(e,c)=>{e instanceof p?pe(n)(e,c):b(n)(e,c)}}export{u as n,S as t};

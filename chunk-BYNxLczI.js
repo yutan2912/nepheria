@@ -1,0 +1,1 @@
+function n(l,e){return(l.statuses[e]??[]).includes(`戦闘不能`)}function t(l,e){return n(l,e)&&!l.fallenHold?.includes(e)}function u(l,e){n(l,e.id)&&(e.incapacitated=!0,l.fallenHold?.includes(e.id)&&(e.holdsCell=!0))}export{u as n,t};

@@ -1,0 +1,1 @@
+function o(i,e={}){i.openLazy(()=>import(`./money-window.component-Ccdcs4fJ.js`).then(n=>n.MoneyWindowComponent),{title:`所持金の操作`,width:560,height:560,minWidth:420,minHeight:420,single:`nepheria-money`},n=>n.init(e))}export{o as t};

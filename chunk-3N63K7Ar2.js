@@ -1,0 +1,1 @@
+import{a as t}from"./chunk-DPeHLbAr.js";import{n as u}from"./chunk-BaJrFV2z.js";function f(u$1){let e={};for(let t$1 of t){let r=u$1.getFirstElementByName(t$1);if(!r)return null;let o=u(r.value);if(o===null)return null;e[t$1.toLowerCase()]=o}return e}export{f as t};

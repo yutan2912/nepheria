@@ -1,0 +1,1 @@
+function f(m,a,e,c,t=0){let o=Math.max(0,m-t*2),n=Math.max(0,a-t*2);if(!e||!c||!o||!n)return null;let s=Math.min(o/e,n/c),h=e*s,l=c*s;return{left:t+(o-h)/2,top:t+(n-l)/2,width:h,height:l}}export{f as t};
