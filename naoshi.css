@@ -1,0 +1,66 @@
+/* 公開版の見た目の直し。axe のソースへ写す時は、同じ名前の部品の指定をここの値に変える */
+
+/* 1. 金のボタン: 光と濃淡をやめて1色にする */
+:root:root .nepheria-btn-accent{background:var(--ui-accent);box-shadow:none}
+:root:root .nepheria-btn-accent:hover{background:var(--ui-accent-hover);box-shadow:none;filter:none;transform:none}
+:root:root .nepheria-btn-accent:active{filter:none;transform:none}
+
+/* 2. 左だけの色の線をやめる。種類は、部品の中の印と文字で分かる */
+:root:root .ce-detail,:root:root .ce-weapon,:root:root .ls-item,:root:root .sc-flavor,:root:root .sb-flavor,:root:root .sd-flavor,
+:root:root .sb-sec-h,:root:root .sd-sec-h,:root:root .lo-peek-effect h5,:root:root .rw-pc-name,:root:root .rw-choice-effect,:root:root .nrw-row,:root:root .sl-row,
+:root:root :is([data-compact],[data-grimoire]) .sc-h,:root:root .chat-quote,:root:root .border-l-4:not(.border),:root:root .border-l-2:not(.border){border-left:0}
+:root:root .ce-weapon,:root:root .ls-item,:root:root .sc-flavor,:root:root .sb-flavor,:root:root .sd-flavor,
+:root:root .sb-sec-h,:root:root .sd-sec-h,:root:root .lo-peek-effect h5,:root:root .rw-pc-name,:root:root .rw-choice-effect,
+:root:root :is([data-compact],[data-grimoire]) .sc-h{padding-left:0}
+:root:root .ce-card,:root:root .shop-store,:root:root .ec-item{border-left:1px solid var(--nv-border)}
+:root:root .sbm-card{border-left:1px solid var(--ui-panel-border)}
+:root:root .cs-act{border-left:1px solid var(--sb-rule)}
+:root:root .lo-card{border-left-width:1px;border-left-color:var(--nv-border)}
+:root:root .lo-card:hover{border-left-color:var(--nv-accent)}
+:root:root .kt-card{border-left:1px solid #2a3142}
+:root:root .kt-card:is(:hover,:focus-visible,[aria-pressed=true],[data-lit=true]){border-left-color:#ffd479}
+:root:root .pp-row.is-on{border-left-width:1px}
+:root:root .border.border-l-4{border-left-width:1px}
+:root:root .border.border-l-\[3px\]{border-left-width:1px;border-left-color:var(--ui-border-panel,var(--ui-panel-border))}
+:root:root .pr-item[aria-pressed=true],:root:root .chat-message-highlight>div>div{box-shadow:none}
+
+/* 3. 窓とカードの光をやめる(盤面と呪文の演出には触らない) */
+:root:root .sb-card.sb-tier-star{box-shadow:none}
+:root:root .eg-seat-over,:root:root .eg-seat-full{box-shadow:none}
+
+/* 4. 要らない表示を消す: メニューの件数、同じ事を2回言う要約、ホームの一言 */
+:root:root [data-testid^="nepheria-chat-menu-section-"]>span.text-ui-muted{display:none}
+:root:root .pp-summary-text{display:none}
+:root:root [data-testid="nepheria-home"] header>div>p{display:none}
+
+/* 5. メニューの行ごとの枠をやめる */
+:root:root [data-testid="nepheria-chat-menu"] button,:root:root [data-testid="nepheria-kp-more-menu"] button,:root:root [data-testid="nepheria-board-menu"] button:not([data-testid="nepheria-board-menu-toggle"]){border:0;margin:0}
+:root:root [data-testid="nepheria-kp-more-menu"] button{background:transparent}
+:root:root [data-testid="nepheria-kp-more-menu"] button:not(:disabled):hover{background:var(--ui-menu-hover)}
+
+/* 6. 盤面の右下: 白い塗りをやめ、同じ列のボタンを同じ大きさにする */
+:root:root [data-testid="nepheria-board-menu-toggle"]{background:var(--nv-surface-1);color:var(--nv-text);border:1px solid var(--nv-border)}
+:root:root [data-testid="nepheria-board-menu-toggle"]:hover{background:var(--nv-surface-2)}
+:root:root :is([data-testid="nepheria-zoom-in"],[data-testid="nepheria-zoom-out"]){width:34px;height:34px;background:transparent;color:#fff}
+:root:root :is([data-testid="nepheria-zoom-in"],[data-testid="nepheria-zoom-out"]):hover{background:rgb(255 255 255 / .15)}
+:root:root :is([data-testid="nepheria-zoom-in"],[data-testid="nepheria-zoom-out"]) .material-icons{font-size:22px}
+
+/* 7. 横いっぱいのボタンが入力欄より右へずれるのを直す */
+:root:root button.w-full{margin-inline:0}
+
+/* 8. 不具合: 戦闘準備の窓が開いている間、選ぶ小窓(開始時の割引など)が窓の下に隠れ、「開始中…」で止まって見える。
+      ソースで直す時は、小窓の段(z-720)を大きな窓(1890001から)より上にする */
+:root:has(.z-1899999) [data-testid="nepheria-dialog-layer"]{z-index:1899999}
+
+/* 9. ホームのショップと塵芥の入り口を同じ幅にする */
+:root:root [data-testid="nepheria-home"] div:has(>h2+button+p){min-width:min(440px,100%)}
+
+/* 10. 不具合: 魔導書の札で、追加コストの札が右へはみ出し、消費MPの数字が押し出されて消える。
+       目盛りは数字と同じ事を言っているので、追加コストがある札では数字の方を残す */
+:root:root .sb-cost:has(>.sb-cost-x)>.sb-meter{display:none}
+:root:root .sb-cost-t{flex:none}
+:root:root .sb-cost>.sb-cost-x{min-width:0;margin-left:0;overflow:hidden;text-overflow:ellipsis}
+
+/* 11. 不具合: スマホの幅で、ホームの見出しが1文字ずつ縦に折れ、上のボタンが右へはみ出す */
+:root:root [data-testid="nepheria-home"] :has(>[data-testid="nepheria-home-tab-mine"]),:root:root [data-testid="nepheria-home"] :has(>[data-testid="nepheria-home-diag"]){flex-wrap:wrap}
+:root:root :is([data-testid^="nepheria-home-tab-"],[data-testid="nepheria-library"],[data-testid="nepheria-home-fx"]),:root:root [data-testid="nepheria-home"] :has(>[data-testid="nepheria-home-diag"])>*{white-space:nowrap}
