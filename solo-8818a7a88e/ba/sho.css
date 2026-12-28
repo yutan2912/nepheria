@@ -1,0 +1,30 @@
+/* 呪文のスクロール(sho.js)。色と形は、アプリの魔導書の窓(--sb-*)に合わせる。大きさは画面の高さに対して決める */
+.sho{--yoru:#14192b;--ita:#1c2340;--uwa:#252d52;--kei:#3a4470;--ji:#eef1ff;--usui:#b9c0e0;position:absolute;inset:0;pointer-events:none}
+.sho>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sho .s-ita{position:absolute;visibility:hidden;filter:drop-shadow(0 2.6vh 4.4vh rgba(3,5,12,.62))}
+.sho .s-kami{position:absolute;inset:0;overflow:hidden;border:1px solid var(--kei);border-width:0 1px;background:linear-gradient(180deg,var(--uwa) 47%,transparent 47%),linear-gradient(180deg,#222a4d,#171d34)}
+.sho .s-kami::before{content:"";position:absolute;inset:0 0 53% 0;border-bottom:1px solid var(--kei);background:radial-gradient(ellipse 70% 120% at 100% 0,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),repeating-linear-gradient(90deg,rgba(185,192,224,.09) 0 1px,transparent 1px 10%)}
+/* 巻かれていた端は、丸みの分だけ暗い */
+.sho .s-kami::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,18,.70),transparent 7%,transparent 91%,rgba(6,8,18,.70)),linear-gradient(90deg,rgba(238,241,255,.05),transparent 22%,transparent 80%,rgba(238,241,255,.04))}
+.sho .s-hamon{position:absolute;inset:0;background:repeating-radial-gradient(circle at 100% 0,transparent 0 calc(8vh - 1.5px),rgba(185,192,224,.15) calc(8vh - 1.5px) 8vh);-webkit-mask:radial-gradient(circle at 100% 0,#000 calc(var(--hamon)*112vh),transparent calc(var(--hamon)*112vh + 16vh));mask:radial-gradient(circle at 100% 0,#000 calc(var(--hamon)*112vh),transparent calc(var(--hamon)*112vh + 16vh))}
+.sho .s-mon{position:absolute;left:0;top:0;width:100%;height:47%}
+.sho .s-mon line{stroke:#56629a;stroke-width:1.6;stroke-dasharray:1.6 6.4;vector-effect:non-scaling-stroke}
+/* 系統の印 */
+.sho .s-in{position:absolute;left:3vh;top:3.4vh;width:8.2vh;height:8.2vh;display:grid;place-items:center;border:.28vh solid var(--c);border-radius:2vh;background:var(--uwa);color:var(--c);font:700 4.5vh/1 "Shippori Mincho","Hiragino Mincho ProN",serif;opacity:var(--in);transform:scale(calc(1.7 - .7*var(--in)));box-shadow:0 0 calc(4vh*var(--netsu)) color-mix(in srgb,var(--c) 70%,transparent)}
+.sho p{margin:0;position:absolute;white-space:nowrap}
+.sho .s-in,.sho p{z-index:1}
+.sho .s-na{--px:min(11.6vh,calc(76vh/var(--n)));left:4.4vh;top:calc(47% + 5.2vh);font:700 var(--px)/1.2 "Shippori Mincho","Hiragino Mincho ProN",serif;color:var(--ji);-webkit-mask:linear-gradient(90deg,#000 calc(var(--na)*124% - 24%),transparent calc(var(--na)*124%));mask:linear-gradient(90deg,#000 calc(var(--na)*124% - 24%),transparent calc(var(--na)*124%))}
+.sho .s-na::after{content:attr(data-na);position:absolute;inset:0;color:var(--c);text-shadow:0 0 1vh var(--c),0 0 3vh var(--c);opacity:var(--netsu)}
+.sho .s-en{left:4.9vh;bottom:4.6vh;font:italic 3.3vh/1.2 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:var(--usui);opacity:var(--en)}
+.sho .s-kyuu{right:4.2vh;bottom:2.4vh;font:700 15vh/1 "Shippori Mincho","Hiragino Mincho ProN",serif;color:color-mix(in srgb,var(--c) 70%,var(--ji));opacity:var(--kyuu);transform:translateY(calc(2.4vh*(1 - var(--kyuu))))}
+.sho .s-kyuu small{margin-left:.5vh;font-size:4.8vh}
+/* 板の上を、光が一度だけ通る */
+.sho .s-teri{position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 44%,color-mix(in srgb,var(--c) 16%,transparent) 49%,rgba(255,255,255,.10) 50%,color-mix(in srgb,var(--c) 16%,transparent) 51%,transparent 56%);transform:translateX(calc(-110% + 220%*var(--teri)));mix-blend-mode:screen}
+/* 上下の端。開いている間は、巻いてある分だけ太い。開き切ると、紋と同じ線と点だけになる */
+.sho .s-maki{--futo:0;position:absolute;left:-1.5vh;right:-1.5vh;height:.26vh;margin:-.13vh 0;background:var(--c);box-shadow:0 0 1.6vh color-mix(in srgb,var(--c) 45%,transparent)}
+.sho .s-maki.s-a{top:0}
+.sho .s-maki.s-b{bottom:0}
+.sho .s-maki i{position:absolute;left:0;right:0;top:50%;height:4.6vh;margin-top:-2.3vh;border-radius:.6vh;transform:scaleY(var(--futo));background:linear-gradient(180deg,#0a0e1c,#222b52 16%,#4a5693 36%,#8390cf 46%,#46518c 58%,#1d2546 82%,#080b17)}
+.sho .s-maki::before,.sho .s-maki::after{content:"";position:absolute;top:50%;width:1.7vh;height:1.7vh;margin-top:-.85vh;border-radius:50%;box-sizing:border-box}
+.sho .s-maki::before{left:-1.7vh;border:.26vh solid var(--c)}
+.sho .s-maki::after{right:-1.5vh;width:1.3vh;height:1.3vh;margin-top:-.65vh;background:var(--c);box-shadow:0 0 0 .5vh color-mix(in srgb,var(--c) 22%,transparent)}
