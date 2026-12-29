@@ -1,0 +1,133 @@
+/* キャラシの編集画面の中の「行動原理」と「役職」(genri-ran.js)。色は、この編集画面(.iac)がほかの欄に使っている物 */
+.gr { flex: 1 1 0; min-height: 0; overflow-y: auto; scroll-padding: 76px 0 24px; background: var(--iac-page); color: var(--iac-text); font-size: 16px; line-height: 1.5; --usui: #bfc3c7; --erabi: rgba(52, 136, 206, .3); }
+.gr .gr-naka { position: relative; display: flex; flex-direction: column; min-height: 100%; max-width: 1296px; margin: 0 auto; padding: 0 24px; }
+.gr:focus, .gr :focus { outline: none; }
+.gr :focus-visible { outline: 2px solid #6db3ea; outline-offset: 1px; }
+.gr [aria-pressed], .gr [aria-selected] { text-decoration: none; }
+/* アプリは、どのボタンにも枠・塗り・余白・押した時の縮みを付ける。ここでは一度外して、下で部品ごとに決める */
+:where(.gr) button { min-height: 0; margin: 0; padding: 0; border: 0 solid var(--iac-border); border-radius: 0; background: none; color: inherit; font-size: inherit; text-align: left; cursor: pointer; transition: none; }
+:where(.gr) button:hover { border-color: var(--iac-border); background: none; color: inherit; box-shadow: none; }
+:where(.gr) button:active { transform: none; }
+:where(.gr) button:disabled { opacity: 1; pointer-events: auto; cursor: default; }
+.gr .material-icons { font-size: 22px; }
+.gr small { font-size: 14px; color: var(--usui); }
+.gr h4 { font-weight: 700; }
+
+.gr .gr-naka:has(> .gr-san) { height: 100%; }
+
+/* 上の帯 */
+.gr .gr-atama { position: sticky; top: 0; z-index: 2; background: var(--iac-page); display: flex; flex: none; align-items: center; gap: 16px; height: 64px; }
+.gr .gr-atama h3 { font-size: 20px; font-weight: 700; white-space: nowrap; }
+.gr .gr-aida { flex: 1; }
+.gr .gr-modoru { display: inline-flex; flex: none; align-items: center; gap: 6px; height: 44px; margin-left: -8px; padding: 0 12px 0 8px; border-radius: 4px; color: var(--usui); white-space: nowrap; }
+.gr .gr-modoru:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.gr .gr-shirase { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: 14px; }
+.gr .gr-moji { padding: 4px 0; color: #7dbdf0; text-decoration: underline; text-underline-offset: 3px; }
+.gr .gr-moji:hover { color: #fff; }
+.gr .gr-ao, .gr .gr-hai { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 20px; border: 1px solid var(--iac-border); border-radius: 4px; background: var(--iac-body); white-space: nowrap; }
+.gr .gr-ao { border-color: var(--iac-blue); background: var(--iac-blue); color: #fff; }
+.gr .gr-ao:has(.material-icons) { padding-left: 14px; }
+.gr .gr-ao:hover:enabled { filter: brightness(1.1); }
+.gr .gr-hai:hover:enabled { filter: brightness(1.15); }
+.gr .gr-ao:disabled { border-color: var(--iac-border); background: transparent; color: var(--iac-nav); }
+.gr .gr-hon { padding-bottom: 32px; }
+.gr .gr-setsumei, .gr .gr-kara { font-size: 14px; color: var(--usui); }
+
+/* 一覧 */
+.gr .gr-kado { margin-top: 12px; border: 1px solid var(--iac-border); border-radius: 6px; background: var(--iac-body); overflow: clip; }
+.gr .gr-kado > header { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 8px 0 16px; background: var(--iac-head); }
+.gr .gr-kado > .gr-kara { padding: 16px; }
+.gr .gr-jiku h5 { display: flex; align-items: center; gap: 8px; padding: 12px 16px 4px; font-weight: 700; }
+.gr .gr-jiku + .gr-jiku { border-top: 1px solid var(--iac-cell-edge); }
+.gr .gr-keitou { display: inline-grid; flex: none; place-items: center; width: 22px; height: 22px; border: 1px solid; border-radius: 3px; font-size: 12px; font-weight: 400; line-height: 1; }
+.gr .gr-gyou { display: grid; grid-template-columns: 44px minmax(0, 1fr) 68px; background: var(--iac-body); }
+.gr .gr-gyou + .gr-gyou { border-top: 1px solid rgba(27, 29, 33, .5); }
+.gr .gr-gyou:hover { background: #42474d; }
+.gr .gr-gyou-naka { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 22px; align-items: center; gap: 2px 20px; min-height: 48px; padding: 10px 0; }
+.gr .gr-gyou-naka > .material-icons { color: var(--iac-nav); }
+.gr .gr-moshi { color: var(--usui); }
+.gr .gr-suru { color: #fff; }
+.gr .gr-nai { grid-column: 1 / -1; font-size: 14px; color: var(--color-amber-300, #fcd34d); }
+.gr .is-kiri .gr-gyou-naka > * { opacity: .5; }
+.gr .gr-tsukami { display: grid; place-items: center; color: var(--iac-nav); cursor: grab !important; touch-action: none; }
+.gr .gr-tsukami:hover { color: #fff; }
+.gr .is-tsukami { position: relative; z-index: 1; background: var(--iac-thead); box-shadow: 0 6px 16px rgba(0, 0, 0, .45); }
+.gr .is-tsukami .gr-tsukami { cursor: grabbing !important; }
+.gr .gr-kirikae { display: grid; place-items: center; }
+.gr .gr-kirikae span { position: relative; width: 38px; height: 22px; border: 1px solid var(--iac-border); border-radius: 11px; background: var(--iac-cell-edge); }
+.gr .gr-kirikae span::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--iac-nav); transition: left .12s; }
+.gr .gr-kirikae[aria-checked="true"] span { border-color: var(--iac-blue); background: var(--iac-blue); }
+.gr .gr-kirikae[aria-checked="true"] span::after { left: 18px; background: #fff; }
+
+/* 1つの動き、決まりの中身 */
+.gr .gr-bun { font-size: 22px; line-height: 1.6; }
+.gr .gr-hon > .gr-bun { padding: 4px 0 20px; }
+.gr .gr-bun .gr-suru { font-weight: 700; }
+.gr .gr-ima { border-radius: 3px; background: var(--erabi); color: inherit; padding: 1px 3px; margin: 0 -3px; }
+.gr .gr-dan { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; align-items: start; padding: 20px; border: 1px solid var(--iac-border); border-bottom-width: 0; background: var(--iac-body); }
+.gr .gr-bun + .gr-dan { border-radius: 6px 6px 0 0; }
+.gr .gr-dan:last-child { border-bottom-width: 1px; border-radius: 0 0 6px 6px; }
+.gr .gr-dan + .gr-dan { border-top-color: var(--iac-cell-edge); }
+.gr .gr-dan > h4 { line-height: 44px; }
+.gr .gr-dan > p { padding: 10px 0; }
+.gr .gr-dan .gr-setsumei { margin-top: 8px; }
+.gr .is-yomu li, .gr .is-yomu p { padding: 10px 0; margin: 0; }
+.gr .gr-kos li { display: flex; gap: 8px; max-width: 760px; margin-bottom: 8px; }
+.gr .gr-ko, .gr .gr-tasu { display: flex; align-items: center; min-height: 44px; border: 1px solid var(--iac-cell-edge); border-radius: 4px; background: var(--iac-cell); }
+.gr .gr-ko { flex: 1; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 14px; color: #fff; }
+.gr .gr-ko .material-icons { color: var(--iac-nav); }
+.gr .gr-ko:hover:enabled { border-color: var(--iac-border); }
+.gr .gr-tasu { gap: 6px; padding: 0 20px 0 12px; border-color: var(--iac-border); background: transparent; }
+.gr .gr-tasu:hover, .gr .gr-maru:hover:enabled { background: rgba(255, 255, 255, .08); }
+.gr .gr-maru { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border: 1px solid var(--iac-border); border-radius: 4px; }
+.gr .gr-kos .gr-maru { border-color: transparent; color: var(--iac-nav); }
+.gr .gr-kos .gr-maru:hover { color: #fff; }
+.gr .gr-maru:disabled { color: var(--iac-border); }
+.gr .gr-chuui { margin: 4px 0 12px; font-size: 14px; color: var(--color-amber-300, #fcd34d); }
+
+/* 1つ選ぶ部品 */
+.gr .gr-yoko { display: flex; flex-wrap: wrap; gap: 8px; }
+.gr .gr-tate { display: flex; flex-direction: column; gap: 6px; max-width: 460px; }
+.gr .gr-eru, .gr .gr-fuda { display: flex; flex-direction: column; justify-content: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--iac-border); border-radius: 4px; }
+.gr .gr-eru:hover:enabled, .gr .gr-fuda:hover { background: rgba(255, 255, 255, .08); }
+.gr .gr-eru[aria-checked="true"], .gr .gr-fuda[aria-pressed="true"] { border-color: var(--iac-blue); background: var(--erabi); color: #fff; }
+.gr .gr-tsuyo .gr-eru { width: 248px; padding: 8px 14px; justify-content: flex-start; }
+
+/* 選ぶ */
+.gr .gr-kimeru { position: absolute; z-index: 3; top: 10px; right: 24px; }
+.gr .gr-ue { flex: none; min-height: 84px; padding: 2px 0 12px; }
+.gr .gr-ue .gr-bun { font-size: 20px; }
+.gr .gr-san { display: grid; flex: 1; grid-template-columns: 188px 288px minmax(0, 1fr); min-height: 0; margin-bottom: 24px; border: 1px solid var(--iac-border); border-radius: 6px; background: var(--iac-body); overflow: hidden; }
+.gr .gr-waku { min-height: 0; padding: 8px; border-right: 1px solid var(--iac-cell-edge); overflow-y: auto; }
+.gr .gr-waku:first-child { background: var(--iac-head); }
+.gr .gr-waku:nth-child(2) { background: #31353a; }
+.gr .gr-kou { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: 34px; padding: 4px 12px; border-radius: 4px; }
+.gr .gr-kou:has(small) { padding: 8px 12px; }
+.gr .gr-kou:hover { background: rgba(255, 255, 255, .08); }
+.gr .gr-kou[aria-selected="true"] { background: var(--erabi); color: #fff; }
+.gr .gr-nakami { display: flex; flex-direction: column; gap: 16px; min-height: 0; padding: 16px 20px; overflow-y: auto; }
+.gr .gr-nakami > * { flex: none; }
+.gr .gr-dan2 { display: flex; flex-direction: column; gap: 8px; }
+.gr .gr-dan2:empty { display: none; }
+.gr .gr-naka-dan { display: flex; flex-direction: column; gap: 16px; }
+.gr .gr-ko-midashi { font-size: 14px; font-weight: 400 !important; color: var(--usui); }
+.gr .gr-kazudan { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.gr .gr-kazueru { display: flex; align-items: center; gap: 8px; }
+.gr .gr-kazueru.is-kesu { visibility: hidden; }
+.gr .gr-kazu { width: 76px; height: 44px; border: 1px solid var(--iac-cell-edge); border-radius: 4px; background: var(--iac-cell); color: #fff; font-size: 20px !important; text-align: center; }
+.gr .gr-tani { margin-left: 4px; }
+.gr .gr-uchi { width: 100%; max-width: 360px; height: 44px; padding: 0 12px; border: 1px solid var(--iac-cell-edge); border-radius: 4px; background: var(--iac-cell); color: #fff; }
+.gr .gr-fudas { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+.gr .gr-fuda { min-height: 36px; padding: 4px 12px; }
+.gr .gr-jumons .gr-ko-midashi { margin-top: 14px; }
+.gr .gr-masu { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 8px; margin: 4px -8px 0; }
+.gr .gr-jumon { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-radius: 4px; }
+.gr .gr-jumon:hover { background: rgba(255, 255, 255, .08); }
+.gr .gr-jumon[aria-pressed="true"] { background: var(--erabi); }
+.gr .gr-jumon-na { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gr .gr-erandeiru { display: flex; align-items: center; gap: 16px; }
+.gr .gr-erandeiru .gr-jumon { min-width: 280px; margin-left: -8px; }
+.gr .gr-yakuna { display: flex; align-items: baseline; gap: 12px; font-size: 20px; }
+.gr .gr-yakuna small { font-weight: 400; }
+.gr .gr-yomu li { padding: 8px 0; }
+.gr .gr-yomu li + li { border-top: 1px solid rgba(27, 29, 33, .5); }
