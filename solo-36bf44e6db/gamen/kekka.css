@@ -1,0 +1,79 @@
+/* 抽出戦闘の結果。部品の形は ba/ba.css の物をそのまま使う。始まる瞬間の1枚(ba/maku.css、2147483000)と、結果に戻る釦(2147482000)の間に重ねる */
+.kekka{--s:77.76vh;--kabe:65.5vh;z-index:2147482500;background:none;outline:0;transition:transform .3s cubic-bezier(.2,.5,.5,1),visibility 0s}
+.kekka.is-oota{background:var(--yoru)}
+.kekka>canvas,.kekka>.yami,.kekka>.wakare,.kekka>.fude,.kekka>main{visibility:hidden}
+.kekka.is-oota>canvas,.kekka.is-oota>.yami,.kekka.is-oota>.wakare,.kekka.is-oota>.fude,.kekka.is-oota>main{visibility:visible}
+.kekka.is-sagaru{transform:translateY(101%);visibility:hidden;transition:transform .3s cubic-bezier(.5,0,.8,.5),visibility 0s .3s}
+.kekka>.yami{opacity:0;background:linear-gradient(0deg,rgba(5,7,14,.90) 0,rgba(5,7,14,.66) 16%,rgba(5,7,14,0) 38%)}
+.kekka.is-lose.is-tsugi>.yami,.kekka.is-jumon>.yami{opacity:1}
+
+/* 盤を覆う夜。斜めの線の端に、筆の線が1本走る */
+.kekka>.tobari{position:absolute;left:0;top:0;width:calc(100vw + var(--s));height:100vh;will-change:transform;animation:kekka-oou .25s cubic-bezier(.25,.1,.2,1) both}
+.kekka>.tobari i{position:absolute;inset:0;background:var(--yoru);clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+.kekka>.tobari b{position:absolute;left:calc(100vw + var(--s)/2);top:50%;width:150vmax;height:5vh;margin:-2.5vh 0 0 -75vmax;background:var(--hone);transform:rotate(-52.13deg);-webkit-mask:url(../ba/e/sen.webp) 0 0/100% 100% no-repeat;mask:url(../ba/e/sen.webp) 0 0/100% 100% no-repeat}
+@keyframes kekka-oou{from{transform:translateX(calc(-104vw - var(--s)))}}
+.kekka.is-lose>.tobari{left:calc(0px - var(--s))}
+.kekka.is-lose>.tobari i{clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%)}
+.kekka.is-lose>.tobari b{left:calc(var(--s)/2)}
+.kekka.is-lose>.tobari{animation-name:kekka-oou-migi}
+@keyframes kekka-oou-migi{from{transform:translateX(calc(104vw + var(--s)))}}
+
+/* 決着なし。両側から夜が閉じ、2つの絵が、間を空けて止まる。次の画面では、線で合わさる */
+.kekka.is-draw>.tobari{left:calc(-50vw - var(--s)/2)}
+.kekka.is-draw>.tobari.migi{left:calc(50vw - var(--s)/2);animation-name:kekka-oou-migi}
+.kekka.is-draw>.tobari.migi i{clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%)}
+.kekka.is-draw.is-oota>canvas{visibility:hidden}
+.kekka .wakare{position:absolute;inset:0;overflow:hidden;background:var(--yoru)}
+.kekka .han{--aida:13.5vh;position:absolute;inset:0;transition:transform .52s cubic-bezier(.6,0,.2,1);will-change:transform}
+.kekka .han.hidari{transform:translateX(calc(0px - var(--aida)))}
+.kekka .han.migi{transform:translateX(var(--aida))}
+.kekka .han i{position:absolute;inset:0;clip-path:polygon(-50vw 0,calc(50% + var(--s)/2) 0,calc(50% - var(--s)/2) 100%,-50vw 100%)}
+.kekka .han.migi i{clip-path:polygon(calc(50% + var(--s)/2 - .6px) 0,150vw 0,150vw 100%,calc(50% - var(--s)/2 - .6px) 100%)}
+.kekka .han canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:31% 41%;animation:kekka-yoru 9s cubic-bezier(.2,.5,.5,1) both}
+.kekka .han.migi canvas{transform-origin:73.5% 37%}
+@keyframes kekka-yoru{to{transform:scale(1.045)}}
+.kekka .han b{position:absolute;left:50%;top:50%;width:150vmax;height:2.3vh;margin:-1.15vh 0 0 -75vmax;background:var(--hone);transform:rotate(-52.13deg);-webkit-mask:url(../ba/e/sen.webp) 0 0/100% 100% no-repeat;mask:url(../ba/e/sen.webp) 0 0/100% 100% no-repeat}
+.kekka .is-iri .han.hidari{animation:kekka-hidari .34s cubic-bezier(.12,.8,.24,1) backwards}
+.kekka .is-iri .han.migi{animation:kekka-migi .34s cubic-bezier(.12,.8,.24,1) backwards}
+@keyframes kekka-hidari{from{transform:translateX(-70vw)}}
+@keyframes kekka-migi{from{transform:translateX(70vw)}}
+.kekka.is-tsugi .han.han{--aida:0vh}
+
+/* 題の字 */
+.kekka>.fude{position:absolute;inset:0;pointer-events:none}
+.kekka .ji{position:absolute}
+.kekka .ji canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kekka .ji .hikaru{opacity:0;transition:opacity .34s}
+.kekka .is-hikaru .ji .hikaru{opacity:1}
+.kekka .is-utsu{animation:kekka-utsu .34s cubic-bezier(.1,.7,.3,1) both}
+@keyframes kekka-utsu{from{transform:scale(1.035)}}
+.kekka .is-saru{animation:kekka-saru .2s cubic-bezier(.5,0,.9,.5) both}
+@keyframes kekka-saru{to{transform:translateX(-4vw);opacity:0}}
+
+/* 次に何をするか。石の縁は、夕日の色を受ける */
+.kekka.is-win .kabe::after{background:#eec48c}
+.kekka .kekka-na{position:absolute;left:var(--fuchi);top:calc(var(--kabe) + 1.5vh);transition:opacity .22s,transform .3s var(--hayai)}
+.kekka .kekka-na canvas{display:block;margin:0 0 0 calc(-3*var(--u));transform-origin:0 70%}
+.kekka .kekka-na,.kekka .ue,.kekka .migishita{transition-delay:.15s}
+.kekka .kekka-na canvas.is-kimari{animation:kekka-kimari .24s cubic-bezier(.1,.7,.3,1)}
+@keyframes kekka-kimari{from{transform:scale(1.06)}}
+.kekka .kekka-na p{white-space:nowrap;color:#d9d3c6;font-feature-settings:"tnum"}
+.kekka .kekka-na .dai{font-size:var(--dai);color:var(--hone);line-height:1.5}
+.kekka .kekka-na .hiraku{margin-top:calc(10*var(--u));color:#fff}
+.kekka .kekka-na.is-michita{padding-top:3.6vh}
+.kekka .kekka-na.is-michita p+p{margin-top:calc(4*var(--u))}
+.kekka .kekka-na .wake{max-width:min(36vw,calc(540*var(--u)));white-space:normal;line-height:1.6;color:var(--hone)}
+.kekka .kekka-na .wake span{display:inline-block}
+.kekka main.is-matsu .kekka-na{opacity:0;transform:translateX(calc(-24*var(--u)))}
+
+/* 負けた時は石の縁が無い。暗い海の上に、左の端をそろえて置く */
+.kekka.is-lose .kekka-na{top:auto;bottom:var(--shita)}
+.kekka.is-lose .kekka-na canvas:last-child{margin-bottom:-1.6vh}
+
+/* 呪文。スクロールの形は ba/sho.css */
+.kekka .shirase{left:var(--fuchi);right:auto;bottom:calc(var(--shita) + calc(23*var(--u)));max-width:none;text-align:left;color:var(--hone);transition:opacity .3s}
+.kekka main.is-matsu .shirase{opacity:0}
+
+/* 記録を読んでいる間の、結果に戻る釦 */
+.kekka-modoru{inset:auto auto calc(24*var(--u)) 50%;transform:translateX(-50%);z-index:2147482000;background:none;overflow:visible}
+@media(prefers-reduced-motion:reduce){.kekka>.tobari,.kekka .is-utsu,.kekka .han,.kekka .han canvas{animation:none!important}.kekka .is-saru{opacity:0}.kekka{transition-duration:.01s}}
