@@ -1,0 +1,20 @@
+/* 字幕(jimaku.js)。盤の下の真ん中に、2行ぶんの場所を空けておく。板は字の幅と行の数だけ敷き、2行目が増えた時も、1行目の字は動かさない。色と角は、手番の並びの板に合わせる */
+.jimaku{position:fixed;left:var(--nv-hud-center-x,50%);bottom:8px;z-index:89;transform:translateX(-50%);display:flex;justify-content:center;align-items:flex-start;width:min(600px,calc(var(--nv-hud-center-w,100vw) - 8px));height:58px;color:var(--ui-text,#eef1ff);font-family:var(--font-family-sans);pointer-events:none;opacity:0;transition:opacity .16s}
+.jimaku.is-deru{opacity:1}
+.jimaku>div{box-sizing:border-box;max-width:100%;padding:5px 20px 6px;border-radius:var(--ui-radius,8px);background:var(--ui-panel-bg,#1c2340)}
+.jimaku p{display:flex;justify-content:center;align-items:baseline;margin:0;white-space:nowrap;overflow:hidden}
+.jimaku .te{gap:10px;height:26px;font-size:18px;line-height:26px;font-weight:600}
+.jimaku .sub{gap:20px;height:21px;font-size:14px;line-height:21px}
+.jimaku .sub:empty{display:none}
+.jimaku b{font-weight:inherit}
+.jimaku .sub b{margin-right:8px}
+.jimaku .is-pc{color:var(--ui-success,#7be0a8)}
+.jimaku .is-foe{color:var(--ui-danger,#ff7a7a)}
+.jimaku .saki{font-style:normal;color:var(--ui-text-muted,#b9c0e0)}
+.jimaku .is-ima{animation:jimaku-ima .18s ease-out}
+@keyframes jimaku-ima{from{opacity:0}}
+/* 行動原理の板と、お知らせの1行は、字幕の場所の上に積む。板が方角のボタンを避けて左へ寄る幅では、字幕も同じだけ寄せて、真ん中をそろえる */
+body.has-jimaku .genri-ban{bottom:74px}
+@media(min-width:1414px) and (max-width:1619px){body:has(.genri-ban:not([hidden])) .jimaku{left:calc(var(--nv-hud-center-x,50%) - 93px)}}
+body.has-jimaku:has(.genri-ban:not([hidden])) .solo-waiting{bottom:calc(var(--genri-h,120px) + 82px)}
+@media(prefers-reduced-motion:reduce){.jimaku,.jimaku .is-ima{transition:none;animation:none}}
