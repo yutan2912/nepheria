@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang=ja><meta charset=utf-8><title>塵芥</title><link rel=stylesheet href="../../assets/hoshi/ji.css"><style>
+:root{--k:#d8b478;--hf:HoshiD,"Hiragino Mincho ProN","Yu Mincho",serif}*{box-sizing:border-box}body{margin:0;height:100vh;background:#04060a;color:#f3ecdc;font-family:HoshiK,sans-serif;overflow:hidden;user-select:none}
+#mi,#mi canvas{position:absolute;inset:0;width:100%;height:100%}#mi canvas{object-fit:cover;display:none!important}#mi canvas.on{display:block!important}
+#kuro{position:absolute;inset:0;background:#04060a;transition:opacity .16s;pointer-events:none}
+#te,#so{position:absolute;left:50%;transform:translateX(-50%);align-items:center;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 12px #000,0 0 22px #000;pointer-events:none}
+#te{top:62%;display:none;gap:14px;font:400 25px/44px var(--hf)}#so{bottom:7%;display:flex;gap:10px;font:400 18px/38px var(--hf);transition:opacity .3s}
+#te b,#so b{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 9px;border:2px solid var(--k);border-radius:6px;background:#0b0d11d9;color:var(--k);font:500 19px/1 HoshiK;text-shadow:none}#so b+b{margin-left:-4px}#so span{margin-right:22px}#so span:last-child{margin-right:0}
+#ten{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 4px #000}
+body.aku :is(#te,#ten,#so){display:none!important}body.aruita #so{opacity:0;transition-delay:4s}
+</style><body><div id=mi></div><div id=ten></div><div id=te><b>E</b><span></span></div><div id=so><b>W</b><b>A</b><b>S</b><b>D</b><span>歩く</span><b>Shift</b><span>走る</span><b>マウス</b><span>見回す</span><b>Esc</b><span>カーソルを出す</span></div><div id=kuro></div><script type=module src=aruku.js></script>

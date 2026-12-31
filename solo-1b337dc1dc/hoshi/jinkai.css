@@ -1,0 +1,74 @@
+/* 塵芥の中の画面(取引所、棚、掲示板など)。形はアプリの物のまま、色とボタンをホームに揃える */
+html.jin nepheria-hall-screen{background:#04060a!important}
+html.jin .cafe-root{--hf:HoshiD,"Hiragino Mincho ProN","Yu Mincho",serif;--k:#d8b478;--me:repeating-linear-gradient(90deg,currentColor 0 1px,#0000 1px 9px);
+--cafe-wood-dark:#14161b;--cafe-wood:#1b1e25;--cafe-wood-line:#f3ecdc2e;--cafe-floor:#0b0d11;--cafe-paper:#0b0d11e8;--cafe-paper-card:#1a1c21;--cafe-paper-inset:#f3ecdc12;--cafe-paper-edge:#0000;--cafe-chalk-bg:#0b0d11e8;--cafe-chalk:#f3ecdc;--cafe-chalk-dim:#c3c3bc;--cafe-light:#d8b478;--cafe-ink:#f3ecdc;--cafe-ink-dim:#bdbdb6;--cafe-gold:#d8b478;--cafe-shadow:#0000;--cafe-frame-line:#0000;--cafe-cream:#f3ecdc;--cafe-red:#e08a6c;--cafe-red-pale:#e08a6c1f;--cafe-green-text:#a9c79a;--cafe-disabled:#6d6d68;--cafe-title-font:var(--hf);
+background:none!important;color:#f3ecdc;font:400 15px/1.6 HoshiK,"Hiragino Sans","Yu Gothic",sans-serif}
+html.jin .cafe-root nepheria-cafe-backdrop{display:none}
+html.jin .cafe-root *{scrollbar-width:thin;scrollbar-color:#f3ecdc40 #0000}
+html.jin .cafe-root :is(h1,h2,h3,.cafe-title,.name,.nm){font-family:var(--hf);font-weight:400;letter-spacing:0}
+html.jin .cafe-root :is(b,strong,label,.meta,.count,.foot-note,.cafe-card p){font-weight:500}
+/* 面 */
+html.jin .cafe-root :is(.cafe-paper,.cafe-chalk,.cafe-frame){border:0!important;border-radius:0;box-shadow:none}
+html.jin .cafe-root :is(.cafe-paper[data-variant=panel],.cafe-chalk){background:#0b0d11e8;color:#f3ecdc}
+html.jin .cafe-root .cafe-paper[data-variant=field]{background:#f3ecdc14;color:#f3ecdc;border-radius:0;padding:0 14px}
+html.jin .cafe-root .cafe-paper[data-variant=field]::placeholder{color:#a9a9a2}
+html.jin .cafe-root select option{background:#14161b;color:#f3ecdc}
+html.jin .cafe-root .cafe-paper[data-variant=alert]{background:none;color:#f0a487;padding-left:0;padding-right:0}
+html.jin .cafe-root .inset{border-radius:0}
+/* ボタン: 下の目盛りが、押せる印 */
+html.jin .cafe-root .cafe-btn{position:relative;background:none;color:#f3ecdc;border:0!important;border-radius:0;box-shadow:none;outline-offset:3px;font-family:var(--hf);font-weight:400;font-size:17px;min-height:44px;filter:none}
+html.jin .cafe-root .cafe-btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--me);opacity:.75}
+html.jin .cafe-root .cafe-btn:hover:not(:disabled){filter:none}html.jin .cafe-root .cafe-btn:hover:not(:disabled)::after{height:9px;opacity:1}
+html.jin .cafe-root .cafe-btn:disabled{opacity:.4;color:#f3ecdc}
+html.jin .cafe-root .cafe-btn:is([data-variant=red],[data-variant=gold],[data-variant=chalk-solid],[data-variant=solid]){background:var(--k);color:#17110a}
+html.jin .cafe-root .cafe-btn:is([data-variant=red],[data-variant=gold],[data-variant=chalk-solid],[data-variant=solid]):hover:not(:disabled){filter:brightness(1.1)}
+html.jin .cafe-root .cafe-btn:is([data-variant=red],[data-variant=gold],[data-variant=chalk-solid],[data-variant=solid]):disabled{background:#f3ecdc1f;color:#f3ecdc}
+html.jin .cafe-root .cafe-btn:is([data-variant=tab],[role=tab]){color:#b9bab4;font-size:21px;padding:0 4px;margin-right:18px;min-width:0;background:none}
+html.jin .cafe-root .cafe-btn:is([data-variant=tab],[role=tab])::after{opacity:0}
+html.jin .cafe-root .cafe-btn:is([data-variant=tab],[role=tab]):hover{color:#fff}
+html.jin .cafe-root .cafe-btn:is([data-variant=tab],[role=tab])[aria-selected=true]{color:#f3ecdc;font-size:26px}
+html.jin .cafe-root .cafe-btn[aria-pressed=true]:not([data-variant=choice]){background:#f3ecdc;color:#0b0d11}
+html.jin .cafe-root .cafe-btn[data-variant=choice]{background:#f3ecdc0f;min-height:60px}
+html.jin .cafe-root .cafe-btn[data-variant=choice][aria-pressed=true]{outline:0;background:#d8b47838}
+html.jin .cafe-root .cafe-frame[data-variant=badge]{background:none;color:var(--k);min-width:0;height:auto;padding:0;font:500 15px/1 HoshiK}
+/* 札: 選んだ物だけ地を明るく */
+html.jin .cafe-root :is(.card,.row,.order){background:#0b0d11e0;border-radius:0}
+html.jin .cafe-root :is(.card,.row):hover{background:#23262d;filter:none}
+html.jin .cafe-root :is(.card,.row)[aria-pressed=true]{outline:0;background:#3a3226}
+html.jin .cafe-root .cards{gap:6px;padding:0 6px 12px 0}
+html.jin .cafe-root .chip:not(button){background:none;padding:0;color:var(--k);font-weight:500}
+html.jin .cafe-root .chip:not(button)[data-notice=true]{color:#f0a487}
+html.jin .cafe-root .actions{background:none}
+/* 上の段 */
+html.jin .cafe-root .cafe-bar{padding:18px 40px 10px}html.jin .cafe-root .cafe-main{padding:0 40px 34px}
+html.jin .cafe-root .cafe-plate{background:none;padding:0;font-size:36px;line-height:44px}
+html.jin .cafe-root .cafe-scrim{background:#04060ab8}
+html.jin .cafe-root :is(.cafe-dialog,.cafe-card){background:#101216;border:0;border-radius:0;box-shadow:0 18px 60px #000;padding:26px 30px}
+/* 共有倉庫の棚 */
+html.jin .cafe-root .row:has(.spine),html.jin .cafe-root .case .row{background:linear-gradient(#f3ecdc40,#f3ecdc40) bottom/100% 1px no-repeat;padding-bottom:1px}
+html.jin .cafe-root .spine{border-radius:0;font-weight:400;font-family:var(--hf);background:#2b3a34}html.jin .cafe-root .spine[data-color=brown]{background:#463728}html.jin .cafe-root .spine[data-color=blue]{background:#26364a}html.jin .cafe-root .spine[data-color=red]{background:#4d2b26}
+html.jin .cafe-root .pending{background:none;color:var(--k)}html.jin .cafe-root .free{color:#a9a9a2}
+/* 下に敷く物: 店の絵、歩く画面 */
+#jin-h,#jin-a{position:fixed;inset:0;z-index:298;width:100%;height:100%;border:0;background:#04060a 50% 50%/cover}#jin-h{filter:blur(9px) brightness(.62);transform:scale(1.03)}#jin-a{z-index:299;background:none;opacity:0;transition:opacity .3s}
+html.jin-ok #jin-a{opacity:1}html.jin-ok.jin-mado #jin-a{filter:blur(9px) brightness(.5);transform:scale(1.03);transition:none;pointer-events:none}
+#jin-m{position:fixed;left:0;right:0;top:50%;z-index:299;text-align:center;font:400 22px/1 HoshiD,"Hiragino Mincho ProN",serif;color:#f3ecdc;display:none}html.jin-ar:not(.jin-ok,.jin-mado) #jin-m{display:block}
+html.jin [data-testid=hall-screen]{background:none!important}
+html.jin-ar [data-testid=hall-screen]{pointer-events:none}html.jin-ar [data-testid=hall-screen-bar]>*,html.jin-ar.jin-mado [data-testid=hall-screen]{pointer-events:auto}
+html.jin-ar:not(.jin-mado) nepheria-cafe-hall,html.jin-ar nepheria-cafe-menu{visibility:hidden}
+/* アプリの上の帯: 帯をやめて、左上に戻る、右上に人 */
+html.jin [data-testid=hall-screen-bar]{position:absolute;left:0;right:0;top:0;z-index:6;height:80px;padding:0 40px!important;gap:28px;border:0;background:none;pointer-events:none;flex-wrap:nowrap;font:400 17px/44px HoshiD,"Hiragino Mincho ProN",serif;color:#f3ecdc}html.jin [data-testid=hall-screen-bar]>*{pointer-events:auto}html.jin [data-testid=hall-screen-bar]>span{pointer-events:none}
+html.jin [data-testid=hall-screen-title]{display:none}
+html.jin :is([data-testid=hall-screen-back],[data-testid=buyer-picker],.jin-b){position:relative;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#f3ecdc!important;font:400 17px/44px HoshiD,"Hiragino Mincho ProN",serif;min-height:44px;padding:0 6px;cursor:pointer;text-shadow:0 1px 3px #000,0 0 12px #000;white-space:nowrap}
+html.jin :is([data-testid=buyer-picker],.jin-b)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,currentColor 0 1px,#0000 1px 9px);opacity:.75}html.jin :is([data-testid=buyer-picker],.jin-b):hover::after{height:9px;opacity:1}html.jin [data-testid=hall-screen-back]:hover{color:#fff!important}
+html.jin nepheria-buyer-picker>:not(button){background:#101216!important;border:0!important;border-radius:0!important;box-shadow:0 18px 50px #000}html.jin nepheria-buyer-picker [data-testid^=buyer-picker-option]{background:none;border:0;border-radius:0;font:400 17px/44px HoshiD,"Hiragino Mincho ProN",serif;color:#f3ecdc}html.jin nepheria-buyer-picker [data-testid^=buyer-picker-option]:hover{background:#f3ecdc;color:#0a0b0e}
+html.jin-mado :is([data-testid=hall-screen-back],.jin-b),html.jin:has(.cafe-bar button):not(:has(nepheria-cafe-menu)) :is([data-testid=hall-screen-back],.jin-b){display:none!important}
+html.jin .cafe-root .cafe-bar{padding:18px 300px 10px 40px;min-height:80px}html.jin:has(nepheria-cafe-menu) .cafe-bar .cafe-plate{visibility:hidden}
+html.jin .cafe-root .cafe-bar-side>button:first-child{font-size:0;padding:0 6px 0 0;min-width:0;text-shadow:0 1px 3px #000}html.jin .cafe-root .cafe-bar-side>button:first-child::before{content:"←  戻る";font-size:17px;white-space:pre}html.jin .cafe-root .cafe-bar-side>button:first-child::after{opacity:0}
+/* 空の時は、面を中身の大きさに */
+html.jin .cafe-root :is(nepheria-cafe-help,nepheria-cafe-inbox,nepheria-cafe-mine){flex:0 1 auto!important;height:auto!important;max-height:100%}
+html.jin .cafe-root nepheria-cafe-exchange .empty button{display:none}html.jin .cafe-root nepheria-cafe-exchange .empty{background:none;font-size:17px;text-shadow:0 1px 3px #000}
+/* 札の中のボタンは、右の詳しい面にも同じ物が在るので出さない */
+html.jin .cafe-root nepheria-cafe-kain .card .go{display:none}html.jin .cafe-root nepheria-cafe-kain .cards{grid-auto-rows:auto}
+html.jin .cafe-root .actions{background:#0b0d11}
+/* 受け取りと贈り物: どれを開くか */
+#jin-er{position:fixed;inset:0;z-index:301;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}#jin-er button{position:relative;background:none;border:0;color:#f3ecdc;font:400 34px/64px HoshiD,"Hiragino Mincho ProN",serif;padding:0 26px;min-width:300px;text-align:center;cursor:pointer;text-shadow:0 1px 3px #000,0 0 14px #000}#jin-er button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,currentColor 0 1px,#0000 1px 9px);opacity:.75}#jin-er button:hover::after{height:9px;opacity:1}#jin-er button:last-child{font-size:19px;line-height:48px;min-width:0;margin-top:26px}
