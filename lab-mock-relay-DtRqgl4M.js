@@ -511,7 +511,10 @@ N\u304C1\u4EE5\u4E0A\u306A\u3089\u3001\u5BFE\u8C61\u304B\u30893\u30DE\u30B9\u4EE
 
 \u5BFE\u8C611\u4F53\u306B1d6\u70B9\u306E\u611F\u96FB\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u308B\u3002`,buyCond:`呪文は売り戻せない(買うと即習得する)`,alias:`Lightning Strike`,effectLabel:`発動効果`},{id:`seed-c1-jinkai-store-13`,kind:`spell`,ref:`restoration`,name:`活力回復`,price:4e4,cat:`6級-元素(操命)`,note:`\u30B3\u30B9\u30C8:2MP / \u5C04\u7A0B:\u81EA\u8EAB / \u7BC4\u56F2:\u5358\u4F53
 
-\u81EA\u8EAB\u306EHP\u30921d3\u3001MP\u30926\u70B9\u3001\u8853\u5F0F\u62B5\u6297\u30921\u70B9\u56DE\u5FA9\u3059\u308B\u3002`,buyCond:`呪文は売り戻せない(買うと即習得する)`,alias:`Restoration`,effectLabel:`発動効果`},{id:`seed-c1-jinkai-store-14`,kind:`spell`,ref:`wellspring`,name:`湧き水`,price:4e4,cat:`6級-元素(操水)`,note:`\u30B3\u30B9\u30C8:3MP / \u5C04\u7A0B:8\u30DE\u30B9 / \u7BC4\u56F2:1\u30DE\u30B9
+\u81EA\u8EAB\u306EHP\u30921d3\u3001MP\u30926\u70B9\u3001\u8853\u5F0F\u62B5\u6297\u30921\u70B9\u56DE\u5FA9\u3059\u308B\u3002`,buyCond:`呪文は売り戻せない(買うと即習得する)`,alias:`Restoration`,effectLabel:`発動効果`},{id:`seed-c1-jinkai-store-15`,kind:`spell`,ref:`ironhide`,name:`鉄皮`,price:4e4,cat:`7級-付与(保存付与)`,note:`コスト:1MP、術式抵抗+1 / 射程:自身 / 範囲:自身
+
+刹那-
+3ラウンドの間、自身の装甲を1点増やす(重複不可)。`,buyCond:`呪文は売り戻せない(買うと即習得する)`,alias:`Ironhide`,effectLabel:`発動効果`},{id:`seed-c1-jinkai-store-14`,kind:`spell`,ref:`wellspring`,name:`湧き水`,price:4e4,cat:`6級-元素(操水)`,note:`\u30B3\u30B9\u30C8:3MP / \u5C04\u7A0B:8\u30DE\u30B9 / \u7BC4\u56F2:1\u30DE\u30B9
 
 \u7A7A\u304D\u30DE\u30B91\u3064\u306B\u6C34\u6E90\u3092\u751F\u6210\u3059\u308B(3\u30E9\u30A6\u30F3\u30C9\u6301\u7D9A)\u3002
 \u81EA\u5206\u306E\u30BF\u30FC\u30F3\u958B\u59CB\u6642\u3001\u81EA\u8EAB\u304C\u6C34\u6E90\u304B\u30892\u30DE\u30B9\u4EE5\u5185\u306B\u3044\u308B\u306A\u3089\u3001HP\u30922\u70B9\u3001MP\u30923\u70B9\u3001\u8853\u5F0F\u62B5\u6297\u30921\u70B9\u56DE\u5FA9\u3059\u308B\u3002`,buyCond:`呪文は売り戻せない(買うと即習得する)`,alias:`Wellspring`,flavor:`\u5730\u4E2D\u306E\u6C34\u8108\u3068\u5927\u6C17\u306E\u9B54\u529B\u3092\u4E00\u70B9\u306B\u6C72\u307F\u4E0A\u3052\u3001\u5C0F\u3055\u306A\u6E67\u304D\u53E3\u3092\u4F5C\u308B\u64CD\u6C34\u8853\u3067\u3042\u308B\u3002
