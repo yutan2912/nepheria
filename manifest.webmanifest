@@ -1,6 +1,6 @@
 {
-  "name": "Udonarium Axe",
-  "short_name": "Axe",
+  "name": "星を解く者",
+  "short_name": "星を解く者",
   "description": "ブラウザで動く TRPG オンラインセッション支援ツール",
   "start_url": "./",
   "scope": "./",

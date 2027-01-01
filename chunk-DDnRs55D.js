@@ -24,7 +24,7 @@ import{i as H$1,n as F$1,t as E$1}from"./chunk-SkGxJy5J.js";var O=[`normal`,`nar
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Udonalium Axe - logs</title>
+    <title>星を解く者 - ログ</title>
     ${t.STYLE_BLOCK}  </head>
   <body>
 
@@ -45,7 +45,7 @@ import{i as H$1,n as F$1,t as E$1}from"./chunk-SkGxJy5J.js";var O=[`normal`,`nar
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Udonalium Axe - logs</title>
+    <title>星を解く者 - ログ</title>
     ${t.STYLE_BLOCK}  </head>
   <body>
 
