@@ -1,0 +1,33 @@
+/* 自分のキャラもAIに任せた対戦の、働いた行動原理の板(genri-ban.js)。置き場所は、手番に手札が並ぶ所と同じ。色と角は、手番の並びの板に合わせる */
+.genri-ban{position:fixed;left:var(--nv-hud-center-x,50%);bottom:12px;z-index:90;transform:translateX(-50%);box-sizing:border-box;width:min(480px,calc(var(--nv-hud-center-w,100vw) - 8px));padding:8px 12px 10px;border-radius:var(--ui-radius,8px);background:var(--ui-panel-bg,#1c2340);color:var(--ui-text,#eef1ff);font-family:var(--font-family-sans);font-size:14px;line-height:20px}
+.genri-ban[hidden]{display:none}
+.genri-ban header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:24px}
+.genri-ban h2{margin:0;font-size:13px;font-weight:600;line-height:24px;color:var(--ui-text-muted,#b9c0e0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.genri-ban button{flex:none;min-width:0;min-height:0;height:24px;margin:0 -8px 0 0;padding:0 8px;border:0;border-radius:4px;background:none;box-shadow:none;color:var(--ui-text-muted,#b9c0e0);font:inherit;font-size:13px;line-height:24px;cursor:pointer}
+.genri-ban button:hover{background:var(--ui-elevated,#252d52);color:var(--ui-text,#eef1ff)}
+.genri-ban button:focus-visible{outline:2px solid var(--ui-accent,#e8c872);outline-offset:-2px}
+.genri-ban button[hidden]{display:none}
+.genri-ban ul{margin:4px 0 0;padding:0;list-style:none}
+.genri-ban li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;margin:0;padding:3px 0;cursor:default}
+.genri-ban svg{width:20px;height:20px}
+.genri-ban path{fill:var(--ui-accent,#e8c872)}
+.genri-ban :is(.is-dame,.is-mada){color:var(--ui-text-muted,#b9c0e0)}
+.genri-ban .is-mada path{fill:currentColor;opacity:.7}
+.genri-ban .is-dame path{fill:var(--ui-danger,#ff7a7a)}
+.genri-ban .is-ima{animation:genri-ima .24s cubic-bezier(.2,.8,.3,1)}
+/* 印が付いた時は、印だけが一度大きくなる */
+.genri-ban .is-kawari svg{animation:genri-kawari .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes genri-kawari{0%{transform:scale(1.9);opacity:.2}}
+@keyframes genri-ima{from{opacity:0;transform:translateX(-10px)}}
+.genri-ban.is-zenbu ul{max-height:min(46vh,420px);overflow-y:auto;scrollbar-width:thin}
+/* 条件と、どこの決まりか。行に触れている間だけ、板のすぐ上に出す */
+.genri-ban .genri-wake{position:absolute;left:0;right:0;bottom:calc(100% + 6px);margin:0;padding:8px 12px;border-radius:var(--ui-radius,8px);background:var(--ui-elevated,#252d52);pointer-events:none;visibility:hidden}
+.genri-ban .genri-wake.is-deru{visibility:visible}
+.genri-wake b{display:block;font-weight:400;white-space:pre-line}
+.genri-wake small{display:block;font-size:13px;color:var(--ui-text-muted,#b9c0e0)}
+/* 倒れた知らせなどの1行は、この板の上に置く */
+body:has(.genri-ban:not([hidden])) .solo-waiting{bottom:calc(var(--genri-h,120px) + 20px)}
+/* 方角と拡大のボタンに重ならない所へ寄せる。寄せる幅が無い画面では、手札が並ぶ時と同じに、方角と拡大のボタンを隠す */
+@media(min-width:1414px) and (max-width:1619px){.genri-ban{left:calc(var(--nv-hud-center-x,50%) - 93px)}}
+@media(max-width:1413px){body:has(.genri-ban:not([hidden])) :is([data-testid=nepheria-board-compass],[data-testid=nepheria-zoom-bar]){visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.genri-ban :is(.is-ima,.is-kawari svg){animation:none}}
