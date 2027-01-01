@@ -1,8 +1,0 @@
-/* 早送りのボタン(hayaoku.js)。形は隣の「音」に合わせ、入っている間だけ、手番の印と同じ色で塗る。「音」を左へ寄せて、同じ並びに入れる */
-body.has-hayaoku nepheria-bgm-button{transform:translateX(-30px)}
-.hayaoku{position:absolute;left:calc(100% + 8px);top:0;display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;width:88px;height:44px;margin:0;padding:0;border:1px solid var(--ui-panel-border,#3a4470);border-radius:4px;background:var(--ui-panel-bg,#1c2340);color:var(--nv-text,#eef1ff);font-size:13px;font-weight:700;line-height:18.2px;white-space:nowrap;cursor:pointer}
-.hayaoku .material-icons{font-size:20px}
-.hayaoku:hover{background:var(--ui-elevated,#252d52)}
-.hayaoku[aria-pressed=true]{border-color:var(--ui-accent,#e8c872);background:var(--ui-accent,#e8c872);color:#14192b}
-.hayaoku[aria-pressed=true]:hover{background:#f2d78c}
-.hayaoku:focus-visible{outline:2px solid var(--ui-accent,#e8c872);outline-offset:2px}

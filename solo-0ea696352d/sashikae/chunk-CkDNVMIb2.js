@@ -1,1 +1,0 @@
-import{fr as ri}from"../../chunk-BnRpLRbg.js";var o=ri(!1);var n={combat:`対戦の準備をしています。整うまでお待ちください。`,deploy:`対戦の準備をしています。整うまでお待ちください。`,secret:`対戦の準備をしています。公開のチャットは使えます。`,edit:`対戦の準備をしています。整うまでお待ちください。`};function P(t){return o()?{short:`準備中`,full:n[t]}:null}export{n,o as r,P as t};
