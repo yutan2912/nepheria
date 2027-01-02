@@ -1,0 +1,30 @@
+/* 魔導書の見た目: 黒い地と金。ホームやショップと同じ書体と色に揃える */
+.sb-win,.sb-root,.sb-shell{--sb-night:#0b0d11!important;--sb-plate:#14161b!important;--sb-plate-hi:#1d2026!important;--sb-rule:#f3ecdc26!important;--sb-rule-soft:#f3ecdc1a!important;--sb-ink:#f3ecdc!important;--sb-ink-2:#c9c8c0!important;--sb-ink-3:#aaa9a1!important;--sb-grid:#d8b47812!important;--hf:HoshiD,"Hiragino Mincho ProN","Yu Mincho",serif;--font-heading:var(--hf)!important;--font-family-sans:HoshiK,"Hiragino Sans","Yu Gothic",sans-serif!important}
+.sb-root .sb-win{border:0;border-radius:0}
+.sb-root .sb-top{border:0;padding:14px 26px 10px}.sb-root .sb-title{font-weight:400;font-size:28px}
+.sb-root :is(.sb-grant-btn,.sb-close,.sb-grade-btn,.sb-school){border:0;border-radius:0;font-family:var(--hf);font-weight:400}
+.sb-root :is(.sb-grant-btn,.sb-close,.sb-grade-btn){background:#f3ecdc12}
+.sb-root :is(.sb-grant-btn,.sb-close,.sb-grade-btn):hover:not(:disabled){background:#d8b4783d}
+.sb-root .sb-grant-panel{border:0;border-radius:0}
+.sb-root .sb-search{border:0;border-radius:0;background:#f3ecdc14}.sb-root .sb-search:focus-within{box-shadow:inset 0 -2px #d8b478}
+.sb-root .sb-rail{border:0;padding-left:18px}.sb-root :is(.sb-rail-h,.sb-kw-toggle){letter-spacing:0;font-weight:500;font-size:12.5px}
+.sb-root .sb-school{font-size:16px}.sb-root .sb-school[aria-pressed=true]{background:#d8b4782e}
+.sb-root .sb-grade-btn{font-size:16px;height:40px}.sb-root .sb-grade-btn[aria-pressed=true]{background:#d8b478;color:#17110a}
+.sb-root .sb-seal{border:0;border-radius:0;background:none;font-weight:400;font-size:20px}
+.sb-root :is(.sb-chip,.sb-tag){border:0;border-radius:0;background:#f3ecdc14}.sb-root .sb-chip[aria-pressed=true]{background:#d8b478;color:#17110a}
+.sb-root .sb-card{border:0;border-radius:0;background:#14161b;box-shadow:none;transition:none}.sb-root .sb-card:hover{transform:none;background:#23211d}
+.sb-root .sb-card.sb-tier-inner::after{display:none}.sb-root .sb-card.sb-sel{background:#352d20;box-shadow:none}.sb-root .sb-card .sb-art{border-bottom:0;background:#0f1115}.sb-root .sb-card.sb-sel .sb-art{background:#241f17}
+.sb-root .sb-card.sb-unreg{outline:1px dashed #f3ecdc40;outline-offset:-1px}
+.sb-root .sb-card.sb-ring::before{border-radius:0}
+.sb-root :is(.sb-name,.sb-grade,.sb-d-name,.sb-d-grade,.sb-empty-h){font-family:var(--hf);font-weight:400}
+.sb-root .sb-grade small{font-weight:400}
+.sb-root .sb-detail{border:0;background:#111318}.sb-root .sb-detail-art{border:0;background:#0b0d11}
+.sb-root .sb-stat{border:0;border-radius:0;background:none;padding:2px 0}.sb-root .sb-stat dt{letter-spacing:0;font-size:12px}.sb-root .sb-stat dd{font-size:15px}
+.sb-root .sb-sec-h{border:0;padding:0;font-family:var(--hf);font-weight:400;font-size:16px;color:#d8b478}
+.sb-root .sb-flavor{font-family:var(--hf);font-weight:400}
+.sb-root :is(.sb-node,.sb-note){border-radius:0}
+.sb-root .sb-actions{border:0;background:#111318}.sb-root .sb-actions button{border:0!important;border-radius:0!important;background:#f3ecdc14!important;font-family:var(--hf);font-weight:400;padding:0 18px;color:#f3ecdc}.sb-root .sb-actions button:not(:disabled):hover{background:#d8b4783d!important}
+.sb-root .sb-grade-btn:disabled{border:0!important;outline:0!important;background:none!important}
+/* 窓の枠と上の帯 */
+.sb-root .nw-box{border-color:#3a3832!important;border-radius:0!important}
+.sb-root .nw-box>:first-child{background:#101217!important;font-family:var(--hf);font-weight:400}.sb-root .nw-box>:first-child :is(h1,h2,h3,strong,span):not(.material-icons){font-family:inherit;font-weight:400}
